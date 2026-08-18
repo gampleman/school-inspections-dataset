@@ -201,9 +201,35 @@ def build_schools():
     return schools, register_file
 
 
+LISTED_DATE_RE = re.compile(rf"(?P<d>\d{{1,2}})\s+(?P<m>{P.MONTHS})\s+(?P<y>\d{{4}})")
+_LISTED_DATES = {}
+
+
+def listed_publication_dates():
+    """The publication date each school's page states beside the download link."""
+    if not _LISTED_DATES:
+        for row in read_csv(RAW / "school_reports.csv"):
+            match = LISTED_DATE_RE.search(row["published"])
+            if match:
+                _LISTED_DATES.setdefault(row["pdf_name"], "{}-{:02d}-{:02d}".format(
+                    match.group("y"), P.MONTH_NUM[match.group("m")],
+                    int(match.group("d"))))
+    return _LISTED_DATES
+
+
 def event_date(pdf_name, report_date):
-    """The publication date used to group documents from one visit."""
-    return report_date or P.date_from_name(pdf_name)
+    """The publication date used to group documents from one visit.
+
+    The date printed on the report's cover, then the one its file name ends with,
+    then the one the school's page states. The file name comes second because the
+    inspectorate's own convention agrees with the page for all but 56 of 4,402
+    reports and is right where they differ, but 25 documents have neither a cover
+    date nor a date in their name -- their name ends in the school's node id
+    instead -- and for those the page is all there is. Without it they group into
+    one dateless event per school and the visit loses the only date it has.
+    """
+    return (report_date or P.date_from_name(pdf_name)
+            or listed_publication_dates().get(pdf_name, ""))
 
 
 def session_of(date):
@@ -422,7 +448,8 @@ def main():
         if not row["seed_code"]:
             continue
         family = EVENT_FAMILY.get(row["genre_token"], row["genre_token"] or "other")
-        events[(row["seed_code"], event_date(name, row["report_date"]), family)].append(row)
+        events[(row["seed_code"], event_date(name, row["report_date"]),
+                family)].append(row)
 
     grades_by_pdf = collections.defaultdict(list)
     for row in evaluations:

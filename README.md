@@ -22,7 +22,7 @@ Scotland publishes one PDF per inspection through a search interface, and the
 Scottish Government's school statistics publish rolls, staffing and attainment but
 no inspection results. The Care Inspectorate publishes its own gradings for
 nursery classes as data, which is a different scale and a different inspectorate.
-So the grades in this dataset were read out of 3,171 PDFs.
+So the grades in this dataset were read out of 3,175 PDFs.
 
 ## What is in it
 
@@ -33,9 +33,9 @@ each. The same sheets are in `data/processed/` as CSV, and the fee schedules in
 | Sheet | Rows | What it is |
 | --- | --- | --- |
 | About | | What the dataset is, with the coverage counts computed as the workbook is written |
-| Inspections | 1,171 | One row per visit; the grades as columns |
-| Schools | 3,879 | One row per school on the register, inspected or not |
-| Grades | 9,133 | One row per grade, including indicators too rare to earn a column |
+| Inspections | 1,148 | One row per visit; the grades as columns |
+| Schools | 3,873 | One row per school on the register, inspected or not |
+| Grades | 9,149 | One row per grade, including indicators too rare to earn a column |
 | Tuition fees | 29 | One row per fee-charging school and session, as the school published it |
 | Scale | 24 | Every level of every scale, in the inspectorate's words |
 | Frameworks | 7 | The documents inspectors grade against |
@@ -50,7 +50,7 @@ themselves so it cannot drift from the data.
 The corpus runs from reports published 22 January 2019 to the day it was built.
 Nothing was published between 19 November 2019 and 14 December 2021: inspection
 stopped for the pandemic and the earlier reports have been taken off the site. Of
-the 1,171 visits, 816 carry at least one grade; the rest are visit letters,
+the 1,148 visits, 817 carry at least one grade; the rest are visit letters,
 progress reports and questionnaires, which the inspectorate publishes without
 grades.
 
@@ -89,13 +89,13 @@ strictly comparable, and the sheet says where the joins are.
 Stated plainly, because a dataset that hides its gaps is worse than one that has
 them.
 
-- **Year founded** is the thinnest column: 207 of 3,879 schools, 61 of the 860
+- **Year founded** is the thinnest column: 207 of 3,873 schools, 61 of the 861
   inspected schools that are still on the register. No register records it. A
   sample of 30 council schools' websites found not one that states a founding
   year, so the ~2,800-site crawl that would have been needed was not run;
   English Wikipedia yielded one usable year in 40. What is here is sourced
   school by school, and `year_founded_source` says which source gave it.
-- **Boarding** is answered for nearly every school (3,803 of 3,879) because
+- **Boarding** is answered for nearly every school (3,797 of 3,873) because
   registration is compulsory, so a school absent from the Care Inspectorate's
   register of school care accommodation is not boarding. 76 schools are left
   blank rather than answered "no": 24 registered residential services could not
@@ -114,21 +114,29 @@ them.
   instead of tuition.
 - **13 inspected SEED codes** are not on the current register: those schools have
   closed or merged since, so their sector, kind and boarding are blank.
+- **3 published reports are not in the dataset at all.** The inspectorate still
+  publishes three 2023 reports on Fountainhall Primary School, Scottish Borders,
+  which is no longer on its register of schools, so no page ties those reports to a
+  school and nothing gives them a SEED code to be joined on.
+  `data/raw/unlisted_reports.csv` is the record of what is being left out and why.
 - **34 independent schools' websites** could not be read when founding years were
   being gathered — the address in the register has gone stale or the site refuses
   automated readers.
-- **Inspection dates**: 856 visits have a day, 81 only a month, and 234 have no
-  visit date at all, because the document does not give one. The publication date
-  is always known.
+- **Inspection dates**: 857 visits have a day, 61 only a month, and 230 have no
+  visit date at all, because the document does not give one. Every event has a
+  publication date.
 
 ## What is in this repository
 
 The sheets, the scripts that build them, and the sources they were built from:
 `data/raw/` holds the register snapshots, the Care Inspectorate's datastore, the
 ONS price index and the framework PDFs as they were downloaded, so a figure can be
-traced to a file rather than to a promise about a website.
+traced to a file rather than to a promise about a website. Beside them are the three
+lists the pipeline works from — `report_files.csv`, every report the inspectorate
+publishes; `schools.csv` and `school_reports.csv`, its register and each school's own
+list of reports; and `pdf_manifest.csv`, what was fetched, with a checksum each.
 
-What is not committed is the fetched corpus itself — 3,191 report PDFs and the text
+What is not committed is the fetched corpus itself — 3,175 report PDFs and the text
 extracted from them, about a gigabyte, none of it ours to republish in bulk. It is
 all re-fetchable, and it does not have to be: `data/raw/pdf_manifest.csv` gives the
 address of every report, and `data/interim/report_meta.csv` and `evaluations.csv`
@@ -149,11 +157,38 @@ python scripts/05_build_dataset.py      # again, to take 06 and 07 in
 python scripts/08_reference_sheets.py   # the scale, frameworks, indicators, timeline
 python scripts/09_workbook.py           # one workbook out of all of it
 python scripts/10_columns.py            # the column dictionary, from the sheets
+python scripts/11_update.py             # or: all of the above, incrementally
 ```
 
 `05` is run twice because `06` and `07` gather what the registers do not carry and
 `05` is what joins it to the visits. Both take `--offline` and read only what has
 already been fetched.
+
+## Keeping it up to date
+
+```
+python scripts/11_update.py --dry-run   # what has changed, in eight requests
+python scripts/11_update.py             # do it, and write a CHANGELOG entry
+```
+
+`data/raw/report_files.csv` is the census: every report file the inspectorate
+currently publishes, fetched in eight requests. Compared against
+`data/raw/pdf_manifest.csv` it answers both questions an update has to ask — what is
+new, what has been taken down — before anything is crawled, and if the answer to
+both is nothing then the school register is left alone. When there is something new
+the register is re-harvested in full, because a school's own page is the only thing
+that ties a report to a school; everything downstream is skipped when it has nothing
+to do. [CHANGELOG.md](CHANGELOG.md) records what each run changed.
+
+Two things are recorded rather than acted on, because acting would mean throwing
+published information away. Reports the inspectorate has taken down since the first
+harvest stay in the dataset, with `data/raw/withdrawn_reports.csv` saying which are
+no longer up; reports it publishes that no school on the register lists — so nothing
+says which school they belong to — stay out of it, with
+`data/raw/unlisted_reports.csv` saying which and why.
+
+The three registers that are published as spreadsheets have to be replaced by hand
+when a new edition comes out; the updater checks how old each one is and says so.
 
 Every page and PDF is cached under `data/raw/` and `data/interim/`, so a rebuild
 reads the copies and does not depend on a site still being up, and any figure can

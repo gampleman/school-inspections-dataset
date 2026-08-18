@@ -118,17 +118,41 @@ def parse_detail(node_id, html):
     return school, reports
 
 
+def load_rows(path):
+    """What a previous harvest wrote, or nothing if there was none."""
+    if not path.exists():
+        return []
+    with path.open(encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--limit", type=int, default=0, help="stop after N schools (testing)")
+    parser.add_argument("--only-nodes", metavar="LIST",
+                        help="visit only these node ids -- comma-separated, or "
+                             "@path to a file with one per line -- and keep what "
+                             "the last harvest recorded for every other school. "
+                             "The index itself is always read in full, because it "
+                             "is a handful of requests and it is what says which "
+                             "schools still exist")
     args = parser.parse_args()
 
     print("harvesting school index...", file=sys.stderr)
     docs = harvest_index()
+    listed = {int(doc["id"]) for doc in docs}
     if args.limit:
         docs = docs[:args.limit]
-    print(f"{len(docs)} school entities", file=sys.stderr)
+
+    only = set()
+    if args.only_nodes:
+        raw = (Path(args.only_nodes[1:]).read_text(encoding="utf-8")
+               if args.only_nodes.startswith("@") else args.only_nodes)
+        only = {int(piece) for piece in re.split(r"[,\s]+", raw.strip()) if piece}
+        docs = [doc for doc in docs if int(doc["id"]) in only]
+    print(f"{len(docs)} school entities" + (f" of {len(listed)} listed"
+                                            if only else ""), file=sys.stderr)
 
     by_node = {int(d["id"]): d for d in docs}
 
@@ -171,6 +195,35 @@ def main():
             if i % 100 == 0:
                 print(f"  {i}/{len(docs)} schools, {len(report_rows)} reports", file=sys.stderr)
 
+    # What this run did not see, a previous run may have. Rows for listed schools
+    # that were not visited are carried over -- whether they were not asked for or
+    # their page would not load -- because a school does not leave the register
+    # when its detail page returns a 500, and eight of them were doing that on the
+    # day this was written. Schools the index no longer lists are dropped: those
+    # have really left, and schools.csv is supposed to say who is on it now.
+    visited = {school["node_id"] for school in schools}
+    missing = listed - visited
+    if missing:
+        kept = gone = 0
+        for row in load_rows(SCHOOLS_CSV):
+            node = int(row["node_id"])
+            if node in visited:
+                continue
+            if node not in listed:
+                gone += 1
+                continue
+            schools.append(row)
+            kept += 1
+        for row in load_rows(REPORTS_CSV):
+            node = int(row["node_id"])
+            if node not in visited and node in listed:
+                report_rows.append(row)
+        print(f"  {len(visited)} schools visited, {kept} of {len(missing)} not "
+              f"visited carried over from the last harvest"
+              + (f", {gone} dropped as no longer listed" if gone else "")
+              + (f", {len(missing) - kept} never recorded at all"
+                 if len(missing) > kept else ""), file=sys.stderr)
+
     order = ["seed_code", "name", "type", "funding_type", "local_authority", "address",
              "postcode", "telephone", "email", "website", "latitude", "longitude",
              "is_primary", "is_secondary", "is_special", "is_nursery", "is_gaelic",
@@ -183,6 +236,11 @@ def main():
           "file_size", "pdf_url"]),
     ]:
         path.parent.mkdir(parents=True, exist_ok=True)
+        # Written in a fixed order rather than the order the pages came back in, so
+        # that a partial harvest and a full one produce the same file and a diff
+        # shows what actually changed.
+        rows = sorted(rows, key=lambda row: (int(row["node_id"]),
+                                             row.get("pdf_name", "")))
         with path.open("w", newline="", encoding="utf-8") as fh:
             writer = csv.DictWriter(fh, fieldnames=fieldnames, extrasaction="ignore")
             writer.writeheader()

@@ -11,162 +11,162 @@ not be filled the reason is in the README's *What is thin, and why*.
 
 ## Inspections
 
-`data/processed/inspections.csv` — 1,171 rows, 64 columns.
+`data/processed/inspections.csv` — 1,148 rows, 64 columns.
 
 One row per inspection event: a visit, or a piece of follow-up published about one. Grades are columns, so a school's inspection is one row wide.
 
 | Column | What it is | Filled | Values |
 | --- | --- | --- | --- |
-| `event_id` | Identifier for the inspection event, built as `seed_code_publicationdate_eventtype`. Joins the Grades sheet to the Inspections sheet. | 1,171 of 1,171 | 1,171 distinct, e.g. `1000047_2024-04-23_inspection` |
-| `seed_code` | The school's Scottish Candidate Number seed code, the identifier every Scottish register uses. Joins every sheet to Schools. | 1,171 of 1,171 | 873 distinct, e.g. `1000047` |
-| `school_name` | The school's name as the register gives it, or as the report gives it where the school has since left the register. | 1,168 of 1,171 | 824 distinct, e.g. `Firpark Primary School` |
-| `local_authority` | The council the school belongs to, or in the independent sector the council whose area it sits in. | 1,167 of 1,171 | 41 distinct, e.g. `North Lanarkshire` |
-| `event_type` | What kind of event the documents describe: `inspection`, `follow-up`, `visit letter`, `progress report`, `questionnaire` or `other`. | 1,171 of 1,171 | `inspection`, `visit letter`, `follow-up inspection`, `progress report`, `other`, `progress visit` |
-| `inspection_date` | When inspectors were in the school, from the report itself. Blank where the document gives no visit date. | 937 of 1,171 | 170 distinct, e.g. `2024-02-19` |
-| `inspection_date_precision` | `day` where the report gives a date, `month` where it gives only a month. | 937 of 1,171 | `day`, `month` |
-| `report_published` | The date the inspectorate published the document, always known. | 1,146 of 1,171 | 187 distinct, e.g. `2024-04-23` |
-| `sector` | `public` for a school funded by a council or grant-aided, `independent` for a fee-charging school. Blank where the school is no longer on any register. | 1,158 of 1,171 | `public`, `independent` |
-| `school_kind` | `general` or `special`. A special school, unit or department is one the registers flag as such, or that the Registrar records as a school for additional support needs. | 1,158 of 1,171 | `special`, `general` |
-| `boarding` | `yes` if the school has residential accommodation registered with the Care Inspectorate, `no` if it does not. Blank where a registered service could not be tied to a school with confidence. | 1,137 of 1,171 | `no`, `yes` |
-| `year_founded` | The year the school was founded. The thinnest column here: no register records it. See year_founded_source in Schools for where each one came from. | 88 of 1,171 | 1624 to 2025 |
-| `tuition_fee_at_inspection_gbp` | Annual day tuition for the last year of primary, as the school published it for the session of this visit, in pounds. Blank for council schools, which charge none, and for sessions that could not be priced. | 15 of 1,171 | 4,800 to 31,500 |
-| `tuition_fee_real_gbp_2026` | The same fee in the prices of price_base_month in the Tuition fees sheet, deflated with the ONS Consumer Prices Index (series D7BT). | 15 of 1,171 | 5,052 to 32,469 |
-| `tuition_fee_session` | The school session the fee is for, written `2024-2025` for the August-to-July year. A fee is never taken from a neighbouring session. | 15 of 1,171 | `2021-2022`, `2023-2024`, `2022-2023`, `2024-2025`, `2025-2026` |
-| `tuition_fee_basis` | How the figure was arrived at: the stage it is for, whether the schedule stated it annually or termly, who it is charged to, and its VAT treatment. | 15 of 1,171 | 13 distinct, e.g. `Year 7 £12,000; stated for the year; charged` |
-| `tuition_fee_source` | The address the schedule was read from and the date the Internet Archive captured it. | 15 of 1,171 | 13 distinct, e.g. `https://www.fairviewinternational.uk/userfil` |
-| `frameworks_cited` | Which frameworks the documents of this event name, `\|`-separated. | 795 of 1,171 | 9 distinct, e.g. `HGIOS4` |
-| `n_documents` | How many documents the inspectorate published for this event. A single inspection normally produces a letter to parents, a summarised findings page and a school information form. | 1,171 of 1,171 | 1 to 7 |
-| `documents` | The documents themselves, by their filename stem, `\|`-separated. | 1,171 of 1,171 | 1,171 distinct, e.g. `firpark-ps-aie-230424\|firpark-ps-ins-230424\|` |
-| `document_genres` | What each of those documents is, in the same order. | 1,149 of 1,171 | 11 distinct, e.g. `inspection report (letter to parents/carers)` |
-| `gaelic_version` | `yes` where the inspectorate also published the report in Gàidhlig. | 1,171 of 1,171 | `no`, `yes` |
-| `care_service_number` | The Care Inspectorate's registration number for the school's boarding service, where it has one. | 40 of 1,171 | 40 distinct, e.g. `CS2008182518` |
-| `follow_up_action` | What the inspectorate said it would do next: `no further visits`, `progress report requested`, `further inspection`, or a continued engagement. | 960 of 1,171 | `no further visits`, `progress report requested`, `further inspection`, `further visit` |
-| `follow_up_notes` | The inspectorate's own sentence saying so, quoted. | 976 of 1,171 | 873 distinct, e.g. `We are confident that the school has the cap` |
-| `context_notes` | The report's description of the school and its circumstances, quoted. This is where the special notes of interest are -- a new headteacher, a merger, a building programme, a roll that has doubled. | 800 of 1,171 | 800 distinct, e.g. `Firpark Primary School is a non-denomination` |
-| `pdf_urls` | Where each document can be read, in the order of `documents`. | 1,171 of 1,171 | 1,171 distinct, e.g. `https://educationinspectorate.gov.scot/media` |
-| `roll_in_report` | The school roll as the report states it, which is the roll at the time of the visit rather than at the census. | 639 of 1,171 | 10 to 1,140 |
-| `attendance_pct_in_report` | Attendance as a percentage, where the report states it. | 59 of 1,171 | 0.2 to 97.4 |
-| `pef_gbp_in_report` | Pupil Equity Funding for the year in pounds, where the report states it. | 49 of 1,171 | 188 to 213,150 |
-| `asn_pct_in_report` | Percentage of pupils recorded as having additional support needs, where the report states it. | 249 of 1,171 | 4.4 to 81.0 |
-| `fsm_pct_in_report` | Percentage registered for free school meals, where the report states it. | 159 of 1,171 | 1 to 93 |
-| `eal_pct_in_report` | Percentage with English as an additional language, where the report states it. | 73 of 1,171 | 3 to 94 |
-| `nursery_class__children_s_progress` | Inspectors' grade for Children's progress as it applies to the nursery class, under QIF-ELC. A word from the six-point scale; see the Scale sheet. | 35 of 1,171 | `good`, `satisfactory`, `very good`, `weak` |
-| `nursery_class__curriculum` | Inspectors' grade for Curriculum as it applies to the nursery class, under QIF-ELC. A word from the six-point scale; see the Scale sheet. | 37 of 1,171 | `good`, `satisfactory`, `very good`, `weak` |
-| `nursery_class__learning_teaching_and_assessment` | Inspectors' grade for Learning, teaching and assessment as it applies to the nursery class, under QIF-ELC. A word from the six-point scale; see the Scale sheet. | 72 of 1,171 | `good`, `satisfactory`, `very good`, `weak` |
-| `nursery_class__nurturing_care_and_support` | Inspectors' grade for Nurturing, care and support as it applies to the nursery class, under QIF-ELC. A word from the six-point scale; see the Scale sheet. | 35 of 1,171 | `very good`, `satisfactory`, `good`, `weak` |
-| `nursery_class__staff_skills_knowledge_values_and_deployment` | Inspectors' grade for Staff skills, knowledge, values and deployment as it applies to the nursery class, under QIF-ELC. A word from the six-point scale; see the Scale sheet. | 34 of 1,171 | `good`, `satisfactory`, `very good`, `excellent` |
-| `nursery_class__wellbeing_inclusion_and_equality` | Inspectors' grade for Wellbeing, inclusion and equality as it applies to the nursery class, under QIF-ELC. A word from the six-point scale; see the Scale sheet. | 37 of 1,171 | `good`, `very good`, `satisfactory` |
-| `nursery_class__1_1__nurturing_care_and_support` | Inspectors' grade for 1.1 Nurturing care and support as it applies to the nursery class, under CI-DAYCARE. A word from the six-point scale; see the Scale sheet. | 54 of 1,171 | `very good`, `good`, `weak`, `adequate` |
-| `nursery_class__1_3__leadership_of_change` | Inspectors' grade for 1.3 Leadership of change as it applies to the nursery class, under HGIOELC, HGIOS4. A word from the six-point scale; see the Scale sheet. | 177 of 1,171 | `weak`, `very good`, `good`, `satisfactory`, `unsatisfactory` |
-| `nursery_class__1_3__play_and_learning` | Inspectors' grade for 1.3 Play and learning as it applies to the nursery class, under CI-DAYCARE. A word from the six-point scale; see the Scale sheet. | 54 of 1,171 | `very good`, `good`, `weak`, `adequate` |
-| `nursery_class__2_2__children_experience_high_quality_facilities` | Inspectors' grade for 2.2 Children experience high quality facilities as it applies to the nursery class, under CI-DAYCARE. A word from the six-point scale; see the Scale sheet. | 33 of 1,171 | `very good`, `adequate`, `good`, `satisfactory`, `weak` |
-| `nursery_class__2_3__learning_teaching_and_assessment` | Inspectors' grade for 2.3 Learning, teaching and assessment as it applies to the nursery class, under HGIOELC, HGIOS4, QIF-ELC. A word from the six-point scale; see the Scale sheet. | 360 of 1,171 | `very good`, `weak`, `satisfactory`, `good`, `unsatisfactory` |
-| `nursery_class__3_1__ensuring_wellbeing_equality_and_inclusion` | Inspectors' grade for 3.1 Ensuring wellbeing, equality and inclusion as it applies to the nursery class, under HGIOELC, HGIOS4. A word from the six-point scale; see the Scale sheet. | 177 of 1,171 | `unsatisfactory`, `satisfactory`, `very good`, `good`, `weak` |
-| `nursery_class__3_1__quality_assurance_and_improvement_are_led_well` | Inspectors' grade for 3.1 Quality assurance and improvement are led well as it applies to the nursery class, under CI-DAYCARE. A word from the six-point scale; see the Scale sheet. | 54 of 1,171 | `very good`, `good`, `weak`, `adequate` |
-| `nursery_class__3_2__securing_children_s_progress` | Inspectors' grade for 3.2 Securing children's progress as it applies to the nursery class, under HGIOELC. A word from the six-point scale; see the Scale sheet. | 358 of 1,171 | `very good`, `weak`, `satisfactory`, `good`, `unsatisfactory` |
-| `nursery_class__4_3__staff_deployment` | Inspectors' grade for 4.3 Staff deployment as it applies to the nursery class, under CI-DAYCARE. A word from the six-point scale; see the Scale sheet. | 32 of 1,171 | `very good`, `adequate`, `good`, `weak` |
-| `nursery_class__K1__how_good_is_our_care_play_and_learning` | Inspectors' grade for K1 Key question 1: How good is our care, play and learning? as it applies to the nursery class, under CI-DAYCARE. A word from the six-point scale; see the Scale sheet. | 52 of 1,171 | `very good`, `good`, `adequate`, `weak` |
-| `nursery_class__K2__how_good_is_our_setting` | Inspectors' grade for K2 Key question 2: How good is our setting? as it applies to the nursery class, under CI-DAYCARE. A word from the six-point scale; see the Scale sheet. | 27 of 1,171 | `very good`, `good`, `adequate` |
-| `nursery_class__K3__how_good_is_our_leadership` | Inspectors' grade for K3 Key question 3: How good is our leadership? as it applies to the nursery class, under CI-DAYCARE. A word from the six-point scale; see the Scale sheet. | 48 of 1,171 | `very good`, `good`, `adequate`, `weak` |
-| `nursery_class__K4__how_good_is_our_staff_team` | Inspectors' grade for K4 Key question 4: How good is our staff team? as it applies to the nursery class, under CI-DAYCARE. A word from the six-point scale; see the Scale sheet. | 27 of 1,171 | `very good`, `good`, `adequate` |
-| `primary_stages__1_3__leadership_of_change` | Inspectors' grade for 1.3 Leadership of change as it applies to the primary stages, under HGIOS4. A word from the six-point scale; see the Scale sheet. | 418 of 1,171 | `excellent`, `weak`, `very good`, `good`, `satisfactory`, `unsatisfactory` |
-| `primary_stages__1_4__leadership_and_management_of_staff` | Inspectors' grade for 1.4 Leadership and management of staff as it applies to the primary stages, under HGIOS4. A word from the six-point scale; see the Scale sheet. | 8 of 1,171 | `very good`, `good` |
-| `primary_stages__2_2__curriculum` | Inspectors' grade for 2.2 Curriculum as it applies to the primary stages, under HGIOS4. A word from the six-point scale; see the Scale sheet. | 7 of 1,171 | `good`, `very good`, `excellent` |
-| `primary_stages__2_3__learning_teaching_and_assessment` | Inspectors' grade for 2.3 Learning, teaching and assessment as it applies to the primary stages, under HGIOS4. A word from the six-point scale; see the Scale sheet. | 806 of 1,171 | `satisfactory`, `good`, `excellent`, `unsatisfactory`, `very good`, `weak` |
-| `primary_stages__3_1__ensuring_wellbeing_equality_and_inclusion` | Inspectors' grade for 3.1 Ensuring wellbeing, equality and inclusion as it applies to the primary stages, under HGIOS4. A word from the six-point scale; see the Scale sheet. | 425 of 1,171 | `excellent`, `unsatisfactory`, `very good`, `good`, `satisfactory`, `weak` |
-| `primary_stages__3_2__raising_attainment_and_achievement` | Inspectors' grade for 3.2 Raising attainment and achievement as it applies to the primary stages, under HGIOS4. A word from the six-point scale; see the Scale sheet. | 800 of 1,171 | `good`, `excellent`, `satisfactory`, `unsatisfactory`, `very good`, `weak` |
-| `whole_school__1_3__leadership_of_change` | Inspectors' grade for 1.3 Leadership of change as it applies to the whole school, under HGIOS4. A word from the six-point scale; see the Scale sheet. | 17 of 1,171 | `satisfactory`, `excellent`, `very good`, `weak` |
-| `whole_school__2_3__learning_teaching_and_assessment` | Inspectors' grade for 2.3 Learning, teaching and assessment as it applies to the whole school, under HGIOS4. A word from the six-point scale; see the Scale sheet. | 17 of 1,171 | `satisfactory`, `very good`, `good`, `weak` |
-| `whole_school__3_1__ensuring_wellbeing_equality_and_inclusion` | Inspectors' grade for 3.1 Ensuring wellbeing, equality and inclusion as it applies to the whole school, under HGIOS4. A word from the six-point scale; see the Scale sheet. | 17 of 1,171 | `satisfactory`, `very good`, `excellent`, `good`, `weak` |
-| `whole_school__3_2__raising_attainment_and_achievement` | Inspectors' grade for 3.2 Raising attainment and achievement as it applies to the whole school, under HGIOS4. A word from the six-point scale; see the Scale sheet. | 17 of 1,171 | `satisfactory`, `excellent`, `very good`, `good`, `weak` |
-| `n_grades` | How many indicators this event carries a grade for. `0` for visit letters, progress reports and questionnaires, which the inspectorate publishes without grades. | 1,171 of 1,171 | 0 to 21 |
+| `event_id` | Identifier for the inspection event, built as `seed_code_publicationdate_eventtype`. Joins the Grades sheet to the Inspections sheet. | 1,148 of 1,148 | 1,148 distinct, e.g. `1000047_2024-04-23_inspection` |
+| `seed_code` | The school's Scottish Candidate Number seed code, the identifier every Scottish register uses. Joins every sheet to Schools. | 1,148 of 1,148 | 874 distinct, e.g. `1000047` |
+| `school_name` | The school's name as the register gives it, or as the report gives it where the school has since left the register. | 1,145 of 1,148 | 824 distinct, e.g. `Firpark Primary School` |
+| `local_authority` | The council the school belongs to, or in the independent sector the council whose area it sits in. | 1,144 of 1,148 | 41 distinct, e.g. `North Lanarkshire` |
+| `event_type` | What kind of event the documents describe: `inspection`, `follow-up`, `visit letter`, `progress report`, `questionnaire` or `other`. | 1,148 of 1,148 | `inspection`, `visit letter`, `follow-up inspection`, `progress report`, `other`, `progress visit` |
+| `inspection_date` | When inspectors were in the school, from the report itself. Blank where the document gives no visit date. | 918 of 1,148 | 169 distinct, e.g. `2024-02-19` |
+| `inspection_date_precision` | `day` where the report gives a date, `month` where it gives only a month. | 918 of 1,148 | `day`, `month` |
+| `report_published` | The date the inspectorate published the document, always known. | 1,148 of 1,148 | 187 distinct, e.g. `2024-04-23` |
+| `sector` | `public` for a school funded by a council or grant-aided, `independent` for a fee-charging school. Blank where the school is no longer on any register. | 1,135 of 1,148 | `public`, `independent` |
+| `school_kind` | `general` or `special`. A special school, unit or department is one the registers flag as such, or that the Registrar records as a school for additional support needs. | 1,135 of 1,148 | `special`, `general` |
+| `boarding` | `yes` if the school has residential accommodation registered with the Care Inspectorate, `no` if it does not. Blank where a registered service could not be tied to a school with confidence. | 1,115 of 1,148 | `no`, `yes` |
+| `year_founded` | The year the school was founded. The thinnest column here: no register records it. See year_founded_source in Schools for where each one came from. | 87 of 1,148 | 1624 to 2025 |
+| `tuition_fee_at_inspection_gbp` | Annual day tuition for the last year of primary, as the school published it for the session of this visit, in pounds. Blank for council schools, which charge none, and for sessions that could not be priced. | 15 of 1,148 | 4,800 to 31,500 |
+| `tuition_fee_real_gbp_2026` | The same fee in the prices of price_base_month in the Tuition fees sheet, deflated with the ONS Consumer Prices Index (series D7BT). | 15 of 1,148 | 5,052 to 32,469 |
+| `tuition_fee_session` | The school session the fee is for, written `2024-2025` for the August-to-July year. A fee is never taken from a neighbouring session. | 15 of 1,148 | `2021-2022`, `2023-2024`, `2022-2023`, `2024-2025`, `2025-2026` |
+| `tuition_fee_basis` | How the figure was arrived at: the stage it is for, whether the schedule stated it annually or termly, who it is charged to, and its VAT treatment. | 15 of 1,148 | 13 distinct, e.g. `Year 7 £12,000; stated for the year; charged` |
+| `tuition_fee_source` | The address the schedule was read from and the date the Internet Archive captured it. | 15 of 1,148 | 13 distinct, e.g. `https://www.fairviewinternational.uk/userfil` |
+| `frameworks_cited` | Which frameworks the documents of this event name, `\|`-separated. | 796 of 1,148 | 9 distinct, e.g. `HGIOS4` |
+| `n_documents` | How many documents the inspectorate published for this event. A single inspection normally produces a letter to parents, a summarised findings page and a school information form. | 1,148 of 1,148 | 1 to 7 |
+| `documents` | The documents themselves, by their filename stem, `\|`-separated. | 1,148 of 1,148 | 1,148 distinct, e.g. `firpark-ps-aie-230424\|firpark-ps-ins-230424\|` |
+| `document_genres` | What each of those documents is, in the same order. | 1,128 of 1,148 | 11 distinct, e.g. `inspection report (letter to parents/carers)` |
+| `gaelic_version` | `yes` where the inspectorate also published the report in Gàidhlig. | 1,148 of 1,148 | `no`, `yes` |
+| `care_service_number` | The Care Inspectorate's registration number for the school's boarding service, where it has one. | 40 of 1,148 | 40 distinct, e.g. `CS2008182518` |
+| `follow_up_action` | What the inspectorate said it would do next: `no further visits`, `progress report requested`, `further inspection`, or a continued engagement. | 961 of 1,148 | `no further visits`, `progress report requested`, `further inspection`, `further visit` |
+| `follow_up_notes` | The inspectorate's own sentence saying so, quoted. | 977 of 1,148 | 874 distinct, e.g. `We are confident that the school has the cap` |
+| `context_notes` | The report's description of the school and its circumstances, quoted. This is where the special notes of interest are -- a new headteacher, a merger, a building programme, a roll that has doubled. | 801 of 1,148 | 801 distinct, e.g. `Firpark Primary School is a non-denomination` |
+| `pdf_urls` | Where each document can be read, in the order of `documents`. | 1,148 of 1,148 | 1,148 distinct, e.g. `https://educationinspectorate.gov.scot/media` |
+| `roll_in_report` | The school roll as the report states it, which is the roll at the time of the visit rather than at the census. | 640 of 1,148 | 10 to 1,140 |
+| `attendance_pct_in_report` | Attendance as a percentage, where the report states it. | 59 of 1,148 | 0.2 to 97.4 |
+| `pef_gbp_in_report` | Pupil Equity Funding for the year in pounds, where the report states it. | 49 of 1,148 | 188 to 213,150 |
+| `asn_pct_in_report` | Percentage of pupils recorded as having additional support needs, where the report states it. | 250 of 1,148 | 4.4 to 81.0 |
+| `fsm_pct_in_report` | Percentage registered for free school meals, where the report states it. | 160 of 1,148 | 1 to 93 |
+| `eal_pct_in_report` | Percentage with English as an additional language, where the report states it. | 73 of 1,148 | 3 to 94 |
+| `nursery_class__children_s_progress` | Inspectors' grade for Children's progress as it applies to the nursery class, under QIF-ELC. A word from the six-point scale; see the Scale sheet. | 35 of 1,148 | `good`, `satisfactory`, `very good`, `weak` |
+| `nursery_class__curriculum` | Inspectors' grade for Curriculum as it applies to the nursery class, under QIF-ELC. A word from the six-point scale; see the Scale sheet. | 38 of 1,148 | `good`, `satisfactory`, `very good`, `weak` |
+| `nursery_class__learning_teaching_and_assessment` | Inspectors' grade for Learning, teaching and assessment as it applies to the nursery class, under QIF-ELC. A word from the six-point scale; see the Scale sheet. | 73 of 1,148 | `good`, `satisfactory`, `very good`, `weak` |
+| `nursery_class__nurturing_care_and_support` | Inspectors' grade for Nurturing, care and support as it applies to the nursery class, under QIF-ELC. A word from the six-point scale; see the Scale sheet. | 35 of 1,148 | `very good`, `satisfactory`, `good`, `weak` |
+| `nursery_class__staff_skills_knowledge_values_and_deployment` | Inspectors' grade for Staff skills, knowledge, values and deployment as it applies to the nursery class, under QIF-ELC. A word from the six-point scale; see the Scale sheet. | 34 of 1,148 | `good`, `satisfactory`, `very good`, `excellent` |
+| `nursery_class__wellbeing_inclusion_and_equality` | Inspectors' grade for Wellbeing, inclusion and equality as it applies to the nursery class, under QIF-ELC. A word from the six-point scale; see the Scale sheet. | 38 of 1,148 | `good`, `very good`, `satisfactory` |
+| `nursery_class__1_1__nurturing_care_and_support` | Inspectors' grade for 1.1 Nurturing care and support as it applies to the nursery class, under CI-DAYCARE. A word from the six-point scale; see the Scale sheet. | 54 of 1,148 | `very good`, `good`, `weak`, `adequate` |
+| `nursery_class__1_3__leadership_of_change` | Inspectors' grade for 1.3 Leadership of change as it applies to the nursery class, under HGIOELC, HGIOS4. A word from the six-point scale; see the Scale sheet. | 177 of 1,148 | `weak`, `very good`, `good`, `satisfactory`, `unsatisfactory` |
+| `nursery_class__1_3__play_and_learning` | Inspectors' grade for 1.3 Play and learning as it applies to the nursery class, under CI-DAYCARE. A word from the six-point scale; see the Scale sheet. | 54 of 1,148 | `very good`, `good`, `weak`, `adequate` |
+| `nursery_class__2_2__children_experience_high_quality_facilities` | Inspectors' grade for 2.2 Children experience high quality facilities as it applies to the nursery class, under CI-DAYCARE. A word from the six-point scale; see the Scale sheet. | 33 of 1,148 | `very good`, `adequate`, `good`, `satisfactory`, `weak` |
+| `nursery_class__2_3__learning_teaching_and_assessment` | Inspectors' grade for 2.3 Learning, teaching and assessment as it applies to the nursery class, under HGIOELC, HGIOS4, QIF-ELC. A word from the six-point scale; see the Scale sheet. | 360 of 1,148 | `very good`, `weak`, `satisfactory`, `good`, `unsatisfactory` |
+| `nursery_class__3_1__ensuring_wellbeing_equality_and_inclusion` | Inspectors' grade for 3.1 Ensuring wellbeing, equality and inclusion as it applies to the nursery class, under HGIOELC, HGIOS4. A word from the six-point scale; see the Scale sheet. | 177 of 1,148 | `unsatisfactory`, `satisfactory`, `very good`, `good`, `weak` |
+| `nursery_class__3_1__quality_assurance_and_improvement_are_led_well` | Inspectors' grade for 3.1 Quality assurance and improvement are led well as it applies to the nursery class, under CI-DAYCARE. A word from the six-point scale; see the Scale sheet. | 54 of 1,148 | `very good`, `good`, `weak`, `adequate` |
+| `nursery_class__3_2__securing_children_s_progress` | Inspectors' grade for 3.2 Securing children's progress as it applies to the nursery class, under HGIOELC. A word from the six-point scale; see the Scale sheet. | 358 of 1,148 | `very good`, `weak`, `satisfactory`, `good`, `unsatisfactory` |
+| `nursery_class__4_3__staff_deployment` | Inspectors' grade for 4.3 Staff deployment as it applies to the nursery class, under CI-DAYCARE. A word from the six-point scale; see the Scale sheet. | 32 of 1,148 | `very good`, `adequate`, `good`, `weak` |
+| `nursery_class__K1__how_good_is_our_care_play_and_learning` | Inspectors' grade for K1 Key question 1: How good is our care, play and learning? as it applies to the nursery class, under CI-DAYCARE. A word from the six-point scale; see the Scale sheet. | 52 of 1,148 | `very good`, `good`, `adequate`, `weak` |
+| `nursery_class__K2__how_good_is_our_setting` | Inspectors' grade for K2 Key question 2: How good is our setting? as it applies to the nursery class, under CI-DAYCARE. A word from the six-point scale; see the Scale sheet. | 27 of 1,148 | `very good`, `good`, `adequate` |
+| `nursery_class__K3__how_good_is_our_leadership` | Inspectors' grade for K3 Key question 3: How good is our leadership? as it applies to the nursery class, under CI-DAYCARE. A word from the six-point scale; see the Scale sheet. | 48 of 1,148 | `very good`, `good`, `adequate`, `weak` |
+| `nursery_class__K4__how_good_is_our_staff_team` | Inspectors' grade for K4 Key question 4: How good is our staff team? as it applies to the nursery class, under CI-DAYCARE. A word from the six-point scale; see the Scale sheet. | 27 of 1,148 | `very good`, `good`, `adequate` |
+| `primary_stages__1_3__leadership_of_change` | Inspectors' grade for 1.3 Leadership of change as it applies to the primary stages, under HGIOS4. A word from the six-point scale; see the Scale sheet. | 419 of 1,148 | `excellent`, `weak`, `very good`, `good`, `satisfactory`, `unsatisfactory` |
+| `primary_stages__1_4__leadership_and_management_of_staff` | Inspectors' grade for 1.4 Leadership and management of staff as it applies to the primary stages, under HGIOS4. A word from the six-point scale; see the Scale sheet. | 8 of 1,148 | `very good`, `good` |
+| `primary_stages__2_2__curriculum` | Inspectors' grade for 2.2 Curriculum as it applies to the primary stages, under HGIOS4. A word from the six-point scale; see the Scale sheet. | 7 of 1,148 | `good`, `very good`, `excellent` |
+| `primary_stages__2_3__learning_teaching_and_assessment` | Inspectors' grade for 2.3 Learning, teaching and assessment as it applies to the primary stages, under HGIOS4. A word from the six-point scale; see the Scale sheet. | 807 of 1,148 | `satisfactory`, `good`, `excellent`, `unsatisfactory`, `very good`, `weak` |
+| `primary_stages__3_1__ensuring_wellbeing_equality_and_inclusion` | Inspectors' grade for 3.1 Ensuring wellbeing, equality and inclusion as it applies to the primary stages, under HGIOS4. A word from the six-point scale; see the Scale sheet. | 426 of 1,148 | `excellent`, `unsatisfactory`, `very good`, `good`, `satisfactory`, `weak` |
+| `primary_stages__3_2__raising_attainment_and_achievement` | Inspectors' grade for 3.2 Raising attainment and achievement as it applies to the primary stages, under HGIOS4. A word from the six-point scale; see the Scale sheet. | 801 of 1,148 | `good`, `excellent`, `satisfactory`, `unsatisfactory`, `very good`, `weak` |
+| `whole_school__1_3__leadership_of_change` | Inspectors' grade for 1.3 Leadership of change as it applies to the whole school, under HGIOS4. A word from the six-point scale; see the Scale sheet. | 17 of 1,148 | `satisfactory`, `excellent`, `very good`, `weak` |
+| `whole_school__2_3__learning_teaching_and_assessment` | Inspectors' grade for 2.3 Learning, teaching and assessment as it applies to the whole school, under HGIOS4. A word from the six-point scale; see the Scale sheet. | 17 of 1,148 | `satisfactory`, `very good`, `good`, `weak` |
+| `whole_school__3_1__ensuring_wellbeing_equality_and_inclusion` | Inspectors' grade for 3.1 Ensuring wellbeing, equality and inclusion as it applies to the whole school, under HGIOS4. A word from the six-point scale; see the Scale sheet. | 17 of 1,148 | `satisfactory`, `very good`, `excellent`, `good`, `weak` |
+| `whole_school__3_2__raising_attainment_and_achievement` | Inspectors' grade for 3.2 Raising attainment and achievement as it applies to the whole school, under HGIOS4. A word from the six-point scale; see the Scale sheet. | 17 of 1,148 | `satisfactory`, `excellent`, `very good`, `good`, `weak` |
+| `n_grades` | How many indicators this event carries a grade for. `0` for visit letters, progress reports and questionnaires, which the inspectorate publishes without grades. | 1,148 of 1,148 | 0 to 21 |
 | `grade_conflicts` | Where two documents of one event grade the same indicator differently, both grades are recorded here and the first is kept in the column. Empty throughout the corpus as built. | 0 |  |
 
 ## Schools
 
-`data/processed/schools.csv` — 3,879 rows, 47 columns.
+`data/processed/schools.csv` — 3,873 rows, 47 columns.
 
 One row per school on any of the registers, whether it appears in this corpus of inspections or not. Joined to the other sheets on seed_code.
 
 | Column | What it is | Filled | Values |
 | --- | --- | --- | --- |
-| `seed_code` | The school's Scottish Candidate Number seed code, the identifier every Scottish register uses. Joins every sheet to Schools. | 3,879 of 3,879 | 3,879 distinct, e.g. `5244439` |
-| `school_name` | The school's name as the register gives it, or as the report gives it where the school has since left the register. | 3,879 of 3,879 | 3,652 distinct, e.g. `Aberdeen Grammar School` |
-| `local_authority` | The council the school belongs to, or in the independent sector the council whose area it sits in. | 3,859 of 3,879 | 32 distinct, e.g. `Aberdeen City` |
-| `postcode` | The school's postcode, from the government's school contact details. | 3,877 of 3,879 | 3,488 distinct, e.g. `AB10 1HT` |
-| `latitude` | Latitude in WGS 84, from the same source. | 3,863 of 3,879 | 54.7 to 60.8 |
-| `longitude` | Longitude in WGS 84, from the same source. | 3,863 of 3,879 | -7.5 to -0.9 |
-| `website` | The school's website as a register gives it. Some are stale: 34 independent schools' addresses could not be read when founding years were gathered. | 2,949 of 3,879 | 2,887 distinct, e.g. `http://www.grammar.org.uk` |
-| `sector` | `public` for a school funded by a council or grant-aided, `independent` for a fee-charging school. Blank where the school is no longer on any register. | 3,879 of 3,879 | `public`, `independent` |
-| `funding_type_hmie` | How the inspectorate's own register classifies the school's funding. | 2,621 of 3,879 | `State Funded`, `Independent`, `Grant Aided` |
-| `centre_type_gov` | How the government's contact details classify it: `Local Authority` or `Grant Aided`. | 2,414 of 3,879 | `Local Authority`, `Grant Aided` |
-| `school_kind` | `general` or `special`. A special school, unit or department is one the registers flag as such, or that the Registrar records as a school for additional support needs. | 3,879 of 3,879 | `general`, `special` |
-| `school_type_gov` | `Primary`, `Secondary` or `Special` in the government's contact details. | 2,397 of 3,879 | `Secondary`, `Primary`, `Special` |
-| `has_preschool_dept` | `yes` where the school has a nursery or preschool department, which is what brings a second framework into its inspection. | 2,414 of 3,879 | `no`, `yes` |
-| `has_primary_dept` | `yes` where the school has primary stages. | 2,414 of 3,879 | `no`, `yes` |
-| `has_secondary_dept` | `yes` where the school has secondary stages. | 2,414 of 3,879 | `yes`, `no` |
-| `has_special_dept` | `yes` where the school has a special department. | 2,414 of 3,879 | `no`, `yes` |
-| `integrated_special_unit` | `yes` where the government's register records an integrated special unit within a mainstream school. | 2,414 of 3,879 | `yes`, `no` |
-| `boarding` | `yes` if the school has residential accommodation registered with the Care Inspectorate, `no` if it does not. Blank where a registered service could not be tied to a school with confidence. | 3,803 of 3,879 | `no`, `yes` |
-| `boarding_source` | Which register answered the boarding question, and how. | 3,879 of 3,879 | `care_inspectorate_datastore_2026-06-30.csv: a school care accommodation service nearby could not be tied to a school`, `care_inspectorate_datastore_2026-06-30.csv: no school care accommodation service registered at the school`, `care_inspectorate_datastore_2026-06-30.csv: registered as a school care accommodation service`, `independent_schools_register_2026-08.xlsx` |
-| `care_service_number` | The Care Inspectorate's registration number for the school's boarding service, where it has one. | 23 of 3,879 | 23 distinct, e.g. `CS2006114865` |
-| `care_service_name` | The name the boarding service is registered under, which is not always the name of the school. | 23 of 3,879 | 23 distinct, e.g. `Dollar Academy` |
-| `independent_asn_school` | `yes` where the Registrar of Independent Schools records the school as one for additional support needs. | 82 of 3,879 | `yes`, `no` |
-| `independent_stages` | The ages or stages the Registrar registers the school for. | 82 of 3,879 | 21 distinct, e.g. `Age specific: 9 - 18` |
-| `independent_maximum_roll` | The maximum roll the Registrar permits. | 82 of 3,879 | 70 distinct, e.g. `60` |
-| `independent_proprietor` | The proprietor as the Registrar's public register records it, usually a company or trust. | 82 of 3,879 | 80 distinct, e.g. `Ardfern Ltd` |
+| `seed_code` | The school's Scottish Candidate Number seed code, the identifier every Scottish register uses. Joins every sheet to Schools. | 3,873 of 3,873 | 3,873 distinct, e.g. `9906145` |
+| `school_name` | The school's name as the register gives it, or as the report gives it where the school has since left the register. | 3,873 of 3,873 | 3,649 distinct, e.g. `3 Bears - Cambuslang` |
+| `local_authority` | The council the school belongs to, or in the independent sector the council whose area it sits in. | 3,853 of 3,873 | 32 distinct, e.g. `South Lanarkshire` |
+| `postcode` | The school's postcode, from the government's school contact details. | 3,871 of 3,873 | 3,482 distinct, e.g. `G72 8BP` |
+| `latitude` | Latitude in WGS 84, from the same source. | 3,857 of 3,873 | 54.7 to 60.8 |
+| `longitude` | Longitude in WGS 84, from the same source. | 3,857 of 3,873 | -7.5 to -0.9 |
+| `website` | The school's website as a register gives it. Some are stale: 34 independent schools' addresses could not be read when founding years were gathered. | 2,943 of 3,873 | 2,881 distinct, e.g. `https://www.3bearsnursery.com/` |
+| `sector` | `public` for a school funded by a council or grant-aided, `independent` for a fee-charging school. Blank where the school is no longer on any register. | 3,873 of 3,873 | `public`, `independent` |
+| `funding_type_hmie` | How the inspectorate's own register classifies the school's funding. | 2,609 of 3,873 | `State Funded`, `Independent`, `Grant Aided` |
+| `centre_type_gov` | How the government's contact details classify it: `Local Authority` or `Grant Aided`. | 2,411 of 3,873 | `Local Authority`, `Grant Aided` |
+| `school_kind` | `general` or `special`. A special school, unit or department is one the registers flag as such, or that the Registrar records as a school for additional support needs. | 3,873 of 3,873 | `general`, `special` |
+| `school_type_gov` | `Primary`, `Secondary` or `Special` in the government's contact details. | 2,394 of 3,873 | `Primary`, `Special`, `Secondary` |
+| `has_preschool_dept` | `yes` where the school has a nursery or preschool department, which is what brings a second framework into its inspection. | 2,411 of 3,873 | `yes`, `no` |
+| `has_primary_dept` | `yes` where the school has primary stages. | 2,411 of 3,873 | `yes`, `no` |
+| `has_secondary_dept` | `yes` where the school has secondary stages. | 2,411 of 3,873 | `no`, `yes` |
+| `has_special_dept` | `yes` where the school has a special department. | 2,411 of 3,873 | `no`, `yes` |
+| `integrated_special_unit` | `yes` where the government's register records an integrated special unit within a mainstream school. | 2,411 of 3,873 | `no`, `yes` |
+| `boarding` | `yes` if the school has residential accommodation registered with the Care Inspectorate, `no` if it does not. Blank where a registered service could not be tied to a school with confidence. | 3,797 of 3,873 | `no`, `yes` |
+| `boarding_source` | Which register answered the boarding question, and how. | 3,873 of 3,873 | `care_inspectorate_datastore_2026-06-30.csv: no school care accommodation service registered at the school`, `care_inspectorate_datastore_2026-06-30.csv: a school care accommodation service nearby could not be tied to a school`, `care_inspectorate_datastore_2026-06-30.csv: registered as a school care accommodation service`, `independent_schools_register_2026-08.xlsx` |
+| `care_service_number` | The Care Inspectorate's registration number for the school's boarding service, where it has one. | 23 of 3,873 | 23 distinct, e.g. `CS2006115069` |
+| `care_service_name` | The name the boarding service is registered under, which is not always the name of the school. | 23 of 3,873 | 23 distinct, e.g. `Ardvreck School` |
+| `independent_asn_school` | `yes` where the Registrar of Independent Schools records the school as one for additional support needs. | 82 of 3,873 | `no`, `yes` |
+| `independent_stages` | The ages or stages the Registrar registers the school for. | 82 of 3,873 | 21 distinct, e.g. `Age specific: 11-18` |
+| `independent_maximum_roll` | The maximum roll the Registrar permits. | 82 of 3,873 | 70 distinct, e.g. `75` |
+| `independent_proprietor` | The proprietor as the Registrar's public register records it, usually a company or trust. | 82 of 3,873 | 80 distinct, e.g. `Al Khalil College Ltd` |
 | `independent_conditions` | Conditions the Registrar has attached to the registration. Empty in the register as published. | 0 |  |
-| `year_founded` | The year the school was founded, where it could be established at all. | 207 of 3,879 | 1624 to 2025 |
-| `year_founded_source` | Which source gave the year, with the sentence it was read from. The precedence is: the government register's record of schools opened since 1972, then inspection reports, then the school's own history page, then Wikidata. | 207 of 3,879 | 157 distinct, e.g. `school website: http://ardfernschool.org.uk ` |
-| `main_building_year` | The year of the school's current building, where a report mentions it. Not the founding of the school, and kept apart from it deliberately. | 33 of 3,879 | 1849 to 2026 |
-| `main_building_source` | The report and sentence that gave that year. | 33 of 3,879 | 33 distinct, e.g. `inspection report: broomhill-psnc-sif-070323` |
-| `pupil_roll` | The roll at the most recent pupil census, from the school level summary statistics. | 2,397 of 3,879 | 1 to 2,298 |
+| `year_founded` | The year the school was founded, where it could be established at all. | 207 of 3,873 | 1624 to 2025 |
+| `year_founded_source` | Which source gave the year, with the sentence it was read from. The precedence is: the government register's record of schools opened since 1972, then inspection reports, then the school's own history page, then Wikidata. | 207 of 3,873 | 157 distinct, e.g. `gov.scot register: school_contact_details_20` |
+| `main_building_year` | The year of the school's current building, where a report mentions it. Not the founding of the school, and kept apart from it deliberately. | 33 of 3,873 | 1849 to 2026 |
+| `main_building_source` | The report and sentence that gave that year. | 33 of 3,873 | 33 distinct, e.g. `inspection report: addiewell-ps-sif-270824 (` |
+| `pupil_roll` | The roll at the most recent pupil census, from the school level summary statistics. | 2,394 of 3,873 | 1 to 2,298 |
 | `teachers_fte` | Teachers in full-time equivalents. Empty: the published summary does not carry it at school level. | 0 |  |
-| `pupil_teacher_ratio` | Pupils per teacher, from the summary statistics. | 2,397 of 3,879 | 0.1 to 70.0 |
-| `average_class_size` | Average class size, from the summary statistics. `0` where the school has no classes to average, as in a secondary school. | 2,397 of 3,879 | 0.0 to 30.1 |
+| `pupil_teacher_ratio` | Pupils per teacher, from the summary statistics. | 2,394 of 3,873 | 0.1 to 70.0 |
+| `average_class_size` | Average class size, from the summary statistics. `0` where the school has no classes to average, as in a secondary school. | 2,394 of 3,873 | 0.0 to 30.1 |
 | `pupils_with_asn` | Pupils with additional support needs. Empty: the published summary does not carry it at school level. | 0 |  |
-| `denomination` | The school's denomination, e.g. `Non-denominational`, `Roman Catholic`. | 2,414 of 3,879 | `Non-denominational`, `Inter-denominational`, `Roman Catholic`, `Multi-denominational`, `Episcopalian`, `Jewish` |
-| `medium_of_education` | Whether the school teaches through English, through Gàidhlig, or has a Gaelic Medium stream. | 2,026 of 3,879 | `English medium only`, `English medium (but has Gaelic Medium stream)`, `Gaelic medium (but has English Medium stream)`, `Gaelic medium only` |
-| `urban_rural` | The Scottish Government's six-fold urban-rural classification of where the school is. | 2,395 of 3,879 | `Large urban areas`, `Accessible rural areas`, `Remote rural areas`, `Accessible small towns`, `Other urban areas`, `Remote small towns` |
-| `is_primary_hmie` | `True` where the inspectorate's register lists the school as a primary. A school can be more than one of these at once. | 3,852 of 3,879 | `False`, `True` |
-| `is_secondary_hmie` | `True` where its register lists the school as a secondary. | 3,852 of 3,879 | `True`, `False` |
-| `is_special_hmie` | `True` where its register lists the school as special. | 3,852 of 3,879 | `False`, `True` |
-| `is_nursery_hmie` | `True` where its register lists a nursery. | 3,852 of 3,879 | `False`, `True` |
-| `in_contact_details` | `yes` where the school appears in the government's school contact details. | 3,879 of 3,879 | `yes`, `no` |
-| `in_level_summary` | `yes` where it appears in the school level summary statistics. | 3,879 of 3,879 | `yes`, `no` |
-| `in_independent_register` | `yes` where it appears in the Registrar's register of independent schools. | 3,879 of 3,879 | `no`, `yes` |
-| `node_id` | The inspectorate's own internal identifier for the school on its website. | 3,879 of 3,879 | 3,879 distinct, e.g. `1325` |
-| `hmie_detail_url` | The school's page on the inspectorate's site, which lists every report it has published about the school. | 3,879 of 3,879 | 3,879 distinct, e.g. `https://educationinspectorate.gov.scot/find-` |
+| `denomination` | The school's denomination, e.g. `Non-denominational`, `Roman Catholic`. | 2,411 of 3,873 | `Non-denominational`, `Roman Catholic`, `Inter-denominational`, `Episcopalian`, `Jewish`, `Multi-denominational` |
+| `medium_of_education` | Whether the school teaches through English, through Gàidhlig, or has a Gaelic Medium stream. | 2,023 of 3,873 | `English medium only`, `English medium (but has Gaelic Medium stream)`, `Gaelic medium (but has English Medium stream)`, `Gaelic medium only` |
+| `urban_rural` | The Scottish Government's six-fold urban-rural classification of where the school is. | 2,392 of 3,873 | `Other urban areas`, `Large urban areas`, `Remote rural areas`, `Accessible small towns`, `Accessible rural areas`, `Remote small towns` |
+| `is_primary_hmie` | `True` where the inspectorate's register lists the school as a primary. A school can be more than one of these at once. | 3,845 of 3,873 | `False`, `True` |
+| `is_secondary_hmie` | `True` where its register lists the school as a secondary. | 3,845 of 3,873 | `False`, `True` |
+| `is_special_hmie` | `True` where its register lists the school as special. | 3,845 of 3,873 | `False`, `True` |
+| `is_nursery_hmie` | `True` where its register lists a nursery. | 3,845 of 3,873 | `True`, `False` |
+| `in_contact_details` | `yes` where the school appears in the government's school contact details. | 3,873 of 3,873 | `no`, `yes` |
+| `in_level_summary` | `yes` where it appears in the school level summary statistics. | 3,873 of 3,873 | `no`, `yes` |
+| `in_independent_register` | `yes` where it appears in the Registrar's register of independent schools. | 3,873 of 3,873 | `no`, `yes` |
+| `node_id` | The inspectorate's own internal identifier for the school on its website. | 3,873 of 3,873 | 3,873 distinct, e.g. `1307` |
+| `hmie_detail_url` | The school's page on the inspectorate's site, which lists every report it has published about the school. | 3,873 of 3,873 | 3,873 distinct, e.g. `https://educationinspectorate.gov.scot/find-` |
 
 ## Grades
 
-`data/processed/inspection_evaluations.csv` — 9,133 rows, 21 columns.
+`data/processed/inspection_evaluations.csv` — 9,149 rows, 21 columns.
 
 One row per grade, the tidy form of what the Inspections sheet holds as columns. Use this sheet for the indicators too rare to earn a column, and when you need to know which framework a grade was given under.
 
 | Column | What it is | Filled | Values |
 | --- | --- | --- | --- |
-| `event_id` | Identifier for the inspection event, built as `seed_code_publicationdate_eventtype`. Joins the Grades sheet to the Inspections sheet. | 9,133 of 9,133 | 817 distinct, e.g. `1000047_2024-04-23_inspection` |
-| `seed_code` | The school's Scottish Candidate Number seed code, the identifier every Scottish register uses. Joins every sheet to Schools. | 9,133 of 9,133 | 798 distinct, e.g. `1000047` |
-| `school_name` | The school's name as the register gives it, or as the report gives it where the school has since left the register. | 9,133 of 9,133 | 757 distinct, e.g. `Firpark Primary School` |
-| `local_authority` | The council the school belongs to, or in the independent sector the council whose area it sits in. | 9,128 of 9,133 | 40 distinct, e.g. `North Lanarkshire` |
-| `sector` | `public` for a school funded by a council or grant-aided, `independent` for a fee-charging school. Blank where the school is no longer on any register. | 9,088 of 9,133 | `public`, `independent` |
-| `school_kind` | `general` or `special`. A special school, unit or department is one the registers flag as such, or that the Registrar records as a school for additional support needs. | 9,088 of 9,133 | `special`, `general` |
-| `boarding` | `yes` if the school has residential accommodation registered with the Care Inspectorate, `no` if it does not. Blank where a registered service could not be tied to a school with confidence. | 8,943 of 9,133 | `no`, `yes` |
-| `event_type` | What kind of event the documents describe: `inspection`, `follow-up`, `visit letter`, `progress report`, `questionnaire` or `other`. | 9,133 of 9,133 | `inspection`, `other`, `visit letter` |
-| `inspection_date` | When inspectors were in the school, from the report itself. Blank where the document gives no visit date. | 9,070 of 9,133 | 167 distinct, e.g. `2024-02-19` |
-| `inspection_date_precision` | `day` where the report gives a date, `month` where it gives only a month. | 9,070 of 9,133 | `day`, `month` |
-| `report_published` | The date the inspectorate published the document, always known. | 9,133 of 9,133 | 155 distinct, e.g. `2024-04-23` |
-| `pdf_name` | The document this grade was read from, by filename stem. Joins to documents and pdf_urls in the Inspections sheet. | 9,133 of 9,133 | 2,012 distinct, e.g. `firpark-ps-ins-230424` |
-| `evaluated_setting` | What the grade is about: `primary stages`, `nursery class`, or `whole school` where the report grades the school as one. Grades for different settings are never averaged together in this dataset and should not be. | 9,133 of 9,133 | `primary stages`, `nursery class`, `whole school` |
-| `qi_framework` | Which framework the report cited for this grade. The column it lands in in the Inspections sheet does not depend on this: HGIOELC and HGIOS4 word the nursery class's 1.3, 2.3 and 3.1 identically and are one series. | 9,132 of 9,133 | `HGIOS4`, `QIF-ELC`, `HGIOELC`, `CI-DAYCARE`, `CI-STANDARDS`, `CI-CARE-SERVICE` |
-| `qi_number` | The indicator's number in its framework, e.g. `2.3`. The Care Inspectorate's key questions are numbered `K1`-`K4`. Blank for the early-years indicators that reports name but do not number. | 8,688 of 9,133 | 17 distinct, e.g. `2.3` |
-| `qi_name` | The indicator's name, lowercased and normalised so the same indicator reads the same way in every row. | 9,133 of 9,133 | 32 distinct, e.g. `learning, teaching and assessment` |
-| `qi_name_in_report` | The indicator's name exactly as printed in that report, before normalising. | 9,133 of 9,133 | 35 distinct, e.g. `Learning, teaching and assessment` |
-| `evaluation` | The grade as a word: `excellent`, `very good`, `good`, `satisfactory`, `weak`, `unsatisfactory`. Blank where the report reports on an indicator without grading it. | 7,614 of 9,133 | 7 distinct, e.g. `satisfactory` |
-| `evaluation_level` | The same grade as a number, 6 for excellent down to 1 for unsatisfactory, for arithmetic. | 7,614 of 9,133 | 1 to 6 |
-| `evaluation_raw` | What was printed in the report, including the not-a-grade entries such as `n/a` that make `evaluation` blank. | 9,133 of 9,133 | 9 distinct, e.g. `satisfactory` |
-| `source` | Where in the document the grade was found: a `grade table` or a `summarised findings heading`. | 9,133 of 9,133 | `grade table`, `summarised findings heading` |
+| `event_id` | Identifier for the inspection event, built as `seed_code_publicationdate_eventtype`. Joins the Grades sheet to the Inspections sheet. | 9,149 of 9,149 | 818 distinct, e.g. `1000047_2024-04-23_inspection` |
+| `seed_code` | The school's Scottish Candidate Number seed code, the identifier every Scottish register uses. Joins every sheet to Schools. | 9,149 of 9,149 | 799 distinct, e.g. `1000047` |
+| `school_name` | The school's name as the register gives it, or as the report gives it where the school has since left the register. | 9,149 of 9,149 | 757 distinct, e.g. `Firpark Primary School` |
+| `local_authority` | The council the school belongs to, or in the independent sector the council whose area it sits in. | 9,144 of 9,149 | 40 distinct, e.g. `North Lanarkshire` |
+| `sector` | `public` for a school funded by a council or grant-aided, `independent` for a fee-charging school. Blank where the school is no longer on any register. | 9,104 of 9,149 | `public`, `independent` |
+| `school_kind` | `general` or `special`. A special school, unit or department is one the registers flag as such, or that the Registrar records as a school for additional support needs. | 9,104 of 9,149 | `special`, `general` |
+| `boarding` | `yes` if the school has residential accommodation registered with the Care Inspectorate, `no` if it does not. Blank where a registered service could not be tied to a school with confidence. | 8,959 of 9,149 | `no`, `yes` |
+| `event_type` | What kind of event the documents describe: `inspection`, `follow-up`, `visit letter`, `progress report`, `questionnaire` or `other`. | 9,149 of 9,149 | `inspection`, `other`, `visit letter` |
+| `inspection_date` | When inspectors were in the school, from the report itself. Blank where the document gives no visit date. | 9,086 of 9,149 | 166 distinct, e.g. `2024-02-19` |
+| `inspection_date_precision` | `day` where the report gives a date, `month` where it gives only a month. | 9,086 of 9,149 | `day`, `month` |
+| `report_published` | The date the inspectorate published the document, always known. | 9,149 of 9,149 | 155 distinct, e.g. `2024-04-23` |
+| `pdf_name` | The document this grade was read from, by filename stem. Joins to documents and pdf_urls in the Inspections sheet. | 9,149 of 9,149 | 2,015 distinct, e.g. `firpark-ps-ins-230424` |
+| `evaluated_setting` | What the grade is about: `primary stages`, `nursery class`, or `whole school` where the report grades the school as one. Grades for different settings are never averaged together in this dataset and should not be. | 9,149 of 9,149 | `primary stages`, `nursery class`, `whole school` |
+| `qi_framework` | Which framework the report cited for this grade. The column it lands in in the Inspections sheet does not depend on this: HGIOELC and HGIOS4 word the nursery class's 1.3, 2.3 and 3.1 identically and are one series. | 9,148 of 9,149 | `HGIOS4`, `QIF-ELC`, `HGIOELC`, `CI-DAYCARE`, `CI-STANDARDS`, `CI-CARE-SERVICE` |
+| `qi_number` | The indicator's number in its framework, e.g. `2.3`. The Care Inspectorate's key questions are numbered `K1`-`K4`. Blank for the early-years indicators that reports name but do not number. | 8,698 of 9,149 | 17 distinct, e.g. `2.3` |
+| `qi_name` | The indicator's name, lowercased and normalised so the same indicator reads the same way in every row. | 9,149 of 9,149 | 32 distinct, e.g. `learning, teaching and assessment` |
+| `qi_name_in_report` | The indicator's name exactly as printed in that report, before normalising. | 9,149 of 9,149 | 35 distinct, e.g. `Learning, teaching and assessment` |
+| `evaluation` | The grade as a word: `excellent`, `very good`, `good`, `satisfactory`, `weak`, `unsatisfactory`. Blank where the report reports on an indicator without grading it. | 7,628 of 9,149 | 7 distinct, e.g. `satisfactory` |
+| `evaluation_level` | The same grade as a number, 6 for excellent down to 1 for unsatisfactory, for arithmetic. | 7,628 of 9,149 | 1 to 6 |
+| `evaluation_raw` | What was printed in the report, including the not-a-grade entries such as `n/a` that make `evaluation` blank. | 9,149 of 9,149 | 9 distinct, e.g. `satisfactory` |
+| `source` | Where in the document the grade was found: a `grade table` or a `summarised findings heading`. | 9,149 of 9,149 | `grade table`, `summarised findings heading` |
 
 ## Tuition fees
 
@@ -241,8 +241,8 @@ Every indicator each framework defines, whether or not this corpus grades it.
 | `grouping` | The framework's own grouping of its indicators, e.g. `Leadership and management`. | 65 of 70 | 13 distinct, e.g. `Leadership and management` |
 | `qi_number` | The indicator's number in its framework, e.g. `2.3`. The Care Inspectorate's key questions are numbered `K1`-`K4`. Blank for the early-years indicators that reports name but do not number. | 53 of 70 | 28 distinct, e.g. `1.1` |
 | `qi_name` | The indicator's name, lowercased and normalised so the same indicator reads the same way in every row. | 70 of 70 | 53 distinct, e.g. `Self-evaluation for self-improvement` |
-| `graded_in_dataset` | How many grades in this corpus are for this indicator. | 70 of 70 | 0 to 1,884 |
-| `reported_not_graded_in_dataset` | How many times reports discuss it without giving it a grade. | 70 of 70 | 0 to 1,178 |
+| `graded_in_dataset` | How many grades in this corpus are for this indicator. | 70 of 70 | 0 to 1,886 |
+| `reported_not_graded_in_dataset` | How many times reports discuss it without giving it a grade. | 70 of 70 | 0 to 1,180 |
 | `printed_in_reports_as` | The wording reports use for it, where that differs from the framework's. | 38 of 70 | 32 distinct, e.g. `Leadership of change` |
 | `notes` | What a reader of this row needs to know that the other columns do not say. | 18 of 70 | 11 distinct, e.g. `Reported on at every inspection but, unlike ` |
 
