@@ -1,0 +1,71 @@
+framework,framework_title,grouping,qi_number,qi_name,graded_in_dataset,reported_not_graded_in_dataset,printed_in_reports_as,notes
+HGIOS4,How good is our school? (4th edition),Leadership and management,1.1,Self-evaluation for self-improvement,0,0,,
+HGIOS4,How good is our school? (4th edition),Leadership and management,1.2,Leadership of learning,0,0,,
+HGIOS4,How good is our school? (4th edition),Leadership and management,1.3,Leadership of change,963,0,Leadership of change,
+HGIOS4,How good is our school? (4th edition),Leadership and management,1.4,Leadership and management of staff,14,0,Leadership and management of staff,
+HGIOS4,How good is our school? (4th edition),Leadership and management,1.5,Management of resources to promote equity,0,5,Management of resources to promote equity,
+HGIOS4,How good is our school? (4th edition),Learning provision,2.1,Safeguarding and child protection,2,1178,Safeguarding | Safeguarding and child protection,"Reported on at every inspection but, unlike the other indicators, confirmed rather than graded, so most rows for it carry no grade."
+HGIOS4,How good is our school? (4th edition),Learning provision,2.2,Curriculum,15,2,Curriculum,
+HGIOS4,How good is our school? (4th edition),Learning provision,2.3,"Learning, teaching and assessment",1884,1,"Learning, teaching and assessment",
+HGIOS4,How good is our school? (4th edition),Learning provision,2.4,Personalised support,0,0,,
+HGIOS4,How good is our school? (4th edition),Learning provision,2.5,Family learning,0,0,,
+HGIOS4,How good is our school? (4th edition),Learning provision,2.6,Transitions,0,0,,
+HGIOS4,How good is our school? (4th edition),Learning provision,2.7,Partnerships,0,0,,
+HGIOS4,How good is our school? (4th edition),Successes and achievements,3.1,"Ensuring wellbeing, equality and inclusion",973,1,"Ensuring wellbeing, equality and inclusion",
+HGIOS4,How good is our school? (4th edition),Successes and achievements,3.2,Raising attainment and achievement,1563,0,Raising attainment and achievement | Raising Attainment and Achievement,
+HGIOS4,How good is our school? (4th edition),Successes and achievements,3.3,Increasing creativity and employability,0,0,,
+HGIOELC,How good is our early learning and childcare?,Leadership and management,1.1,Self-evaluation for self-improvement,0,0,,
+HGIOELC,How good is our early learning and childcare?,Leadership and management,1.2,Leadership of learning,0,0,,
+HGIOELC,How good is our early learning and childcare?,Leadership and management,1.3,Leadership of change,192,0,Leadership of change,
+HGIOELC,How good is our early learning and childcare?,Leadership and management,1.4,Leadership of management and practitioners,0,0,,
+HGIOELC,How good is our early learning and childcare?,Leadership and management,1.5,Management of resources to promote equity,0,0,,
+HGIOELC,How good is our early learning and childcare?,Learning provision,2.1,Safeguarding and child protection,0,0,,Reported on at every inspection but confirmed rather than graded.
+HGIOELC,How good is our early learning and childcare?,Learning provision,2.2,Curriculum,0,0,,
+HGIOELC,How good is our early learning and childcare?,Learning provision,2.3,"Learning, teaching and assessment",369,0,"Learning, teaching and assessment",
+HGIOELC,How good is our early learning and childcare?,Learning provision,2.4,Personalised support,0,0,,
+HGIOELC,How good is our early learning and childcare?,Learning provision,2.5,Family learning,0,0,,
+HGIOELC,How good is our early learning and childcare?,Learning provision,2.6,Transitions,0,0,,
+HGIOELC,How good is our early learning and childcare?,Learning provision,2.7,Partnerships,0,0,,
+HGIOELC,How good is our early learning and childcare?,Successes and achievements,3.1,"Ensuring wellbeing, equality and inclusion",192,0,"Ensuring wellbeing, equality and inclusion",
+HGIOELC,How good is our early learning and childcare?,Successes and achievements,3.2,Securing children's progress,686,0,Securing children's progress,
+HGIOELC,How good is our early learning and childcare?,Successes and achievements,3.3,Developing creativity and skills for life and learning,0,0,,
+CI-DAYCARE,"A quality framework for daycare of children, childminding and school-aged childcare",Key question 1: How good is our care and learning?,K1,How good is our care and learning?,52,0,"Key question 1: How good is our care, play and learning?","Reports print this key question as ""How good is our care, play and learning?"", the wording the Care Inspectorate adopted after the June 2021 document."
+CI-DAYCARE,"A quality framework for daycare of children, childminding and school-aged childcare",Key question 1: How good is our care and learning?,1.1,Nurturing care and support,54,90,Nurturing care and support,
+CI-DAYCARE,"A quality framework for daycare of children, childminding and school-aged childcare",Key question 1: How good is our care and learning?,1.2,Children are safe and protected,0,0,,
+CI-DAYCARE,"A quality framework for daycare of children, childminding and school-aged childcare",Key question 1: How good is our care and learning?,1.3,Play and learning,54,55,Play and learning,
+CI-DAYCARE,"A quality framework for daycare of children, childminding and school-aged childcare",Key question 1: How good is our care and learning?,1.4,Family engagement,0,0,,
+CI-DAYCARE,"A quality framework for daycare of children, childminding and school-aged childcare",Key question 1: How good is our care and learning?,1.5,Effective transitions,0,0,,
+CI-DAYCARE,"A quality framework for daycare of children, childminding and school-aged childcare",Key question 2: How good is our setting?,K2,How good is our setting?,27,0,Key question 2: How good is our setting?,
+CI-DAYCARE,"A quality framework for daycare of children, childminding and school-aged childcare",Key question 2: How good is our setting?,2.1,Quality of the setting for play and learning,0,0,,
+CI-DAYCARE,"A quality framework for daycare of children, childminding and school-aged childcare",Key question 2: How good is our setting?,2.2,Children experience high quality facilities,33,32,Children experience high quality facilities | Children experience high quality spaces,"Printed in some reports as ""Children experience high quality spaces""."
+CI-DAYCARE,"A quality framework for daycare of children, childminding and school-aged childcare",Key question 3: How good is our leadership?,K3,How good is our leadership?,48,0,Key question 3: How good is our leadership?,
+CI-DAYCARE,"A quality framework for daycare of children, childminding and school-aged childcare",Key question 3: How good is our leadership?,3.1,Quality assurance and improvement are led well,54,52,Quality assurance and improvement are led well,
+CI-DAYCARE,"A quality framework for daycare of children, childminding and school-aged childcare",Key question 3: How good is our leadership?,3.2,Leadership of play and learning,0,0,,
+CI-DAYCARE,"A quality framework for daycare of children, childminding and school-aged childcare",Key question 3: How good is our leadership?,3.3,Leadership and management of staff and resources,0,0,,
+CI-DAYCARE,"A quality framework for daycare of children, childminding and school-aged childcare",Key question 4: How good is our staff team?,K4,How good is our staff team?,27,0,Key question 4: How good is our staff team?,
+CI-DAYCARE,"A quality framework for daycare of children, childminding and school-aged childcare",Key question 4: How good is our staff team?,4.1,"Staff skills, knowledge and values",0,0,,
+CI-DAYCARE,"A quality framework for daycare of children, childminding and school-aged childcare",Key question 4: How good is our staff team?,4.2,Staff recruitment,0,0,,
+CI-DAYCARE,"A quality framework for daycare of children, childminding and school-aged childcare",Key question 4: How good is our staff team?,4.3,Staff deployment,32,34,Staff deployment,
+CI-DAYCARE,"A quality framework for daycare of children, childminding and school-aged childcare",Key question 5: How good is our care and support during the Covid-19 pandemic?,5.1,Children's health and wellbeing are supported and safeguarded during the Covid-19 pandemic,0,0,,Key question 5 was a temporary addition for the COVID-19 pandemic and is no longer used.
+CI-DAYCARE,"A quality framework for daycare of children, childminding and school-aged childcare",Key question 5: How good is our care and support during the Covid-19 pandemic?,5.2,Infection prevention and control practices support a safe environment for children and staff,0,0,,
+CI-DAYCARE,"A quality framework for daycare of children, childminding and school-aged childcare",Key question 5: How good is our care and support during the Covid-19 pandemic?,5.3,Staffing arrangements are responsive to the changing needs of children during Covid-19,0,0,,
+QIF-ELC,A quality improvement framework for the early learning and childcare sectors,Leadership,,Leadership and management of staff and resources,2,0,Leadership and management of staff and resources,A Care Inspectorate quality indicator.
+QIF-ELC,A quality improvement framework for the early learning and childcare sectors,Leadership,,"Staff skills, knowledge, values and deployment",34,0,"Staff skills, knowledge, values and deployment",A Care Inspectorate quality indicator.
+QIF-ELC,A quality improvement framework for the early learning and childcare sectors,Leadership,,Leadership of continuous improvement,0,0,,An HM Inspector quality indicator.
+QIF-ELC,A quality improvement framework for the early learning and childcare sectors,Children thrive and develop in quality spaces,,Children thrive and develop in quality spaces,1,0,Children thrive and develop in quality spaces,"The framework's heading for the indicator below, not an indicator itself. Some reports grade it in place of the indicator."
+QIF-ELC,A quality improvement framework for the early learning and childcare sectors,Children thrive and develop in quality spaces,,Children experience high quality spaces,0,0,,A Care Inspectorate quality indicator. Printed as high-quality in the framework's indicator list and high quality in its contents.
+QIF-ELC,A quality improvement framework for the early learning and childcare sectors,Children play and learn,,"Playing, learning and developing",1,0,"Playing, learning, and developing",A Care Inspectorate quality indicator.
+QIF-ELC,A quality improvement framework for the early learning and childcare sectors,Children play and learn,,Curriculum,73,22,Curriculum,An HM Inspector quality indicator.
+QIF-ELC,A quality improvement framework for the early learning and childcare sectors,Children play and learn,,"Learning, teaching and assessment",109,22,"Learning, teaching and assessment",An HM Inspector quality indicator.
+QIF-ELC,A quality improvement framework for the early learning and childcare sectors,Children are supported to achieve,,Nurturing care and support,35,0,"Nurturing, care and support",A Care Inspectorate quality indicator.
+QIF-ELC,A quality improvement framework for the early learning and childcare sectors,Children are supported to achieve,,"Wellbeing, inclusion and equality",73,22,"Wellbeing, inclusion and equality",An HM Inspector quality indicator.
+QIF-ELC,A quality improvement framework for the early learning and childcare sectors,Children are supported to achieve,,Children's progress,35,0,Children's progress,An HM Inspector quality indicator.
+QIF-ELC,A quality improvement framework for the early learning and childcare sectors,Children are supported to achieve,,Safeguarding and child protection,0,0,,A Care Inspectorate and Education Scotland quality indicator.
+CI-CARE-SERVICE,A quality framework for mainstream boarding schools and school hostels,Key question 7: How well do we support children and young people's rights and wellbeing?,K7,How well do we support children and young people's rights and wellbeing?,1,0,How well do we support children and young people's rights and wellbeing?,
+CI-CARE-SERVICE,A quality framework for mainstream boarding schools and school hostels,Key question 7: How well do we support children and young people's rights and wellbeing?,7.1,"Children and young people are safe, experience warmth, compassion and get the most out of life",1,0,"Children and young people are safe, experience warmth, compassion and get the most out of life",
+CI-CARE-SERVICE,A quality framework for mainstream boarding schools and school hostels,Key question 7: How well do we support children and young people's rights and wellbeing?,7.2,Leaders and staff have the capacity and resources to meet and champion children and young people's needs and rights,1,0,Leaders and staff have the capacity and resources to meet and champion children and young people's needs and rights,
+CI-STANDARDS,National care standards themes,,,Quality of care and support,5,1,Quality of care and support,
+CI-STANDARDS,National care standards themes,,,Quality of environment,3,0,Quality of environment,
+CI-STANDARDS,National care standards themes,,,Quality of staffing,4,1,Quality of staffing,
+CI-STANDARDS,National care standards themes,,,Quality of management and leadership,2,0,Quality of management and leadership,
+,A framework for evaluating the quality of services and organisations (overarching framework),,,"wellbeing, inclusion and equality",0,1,"Wellbeing, inclusion and equality",Evaluated in the reports but not listed in the framework document transcribed here.

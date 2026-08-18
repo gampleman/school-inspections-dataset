@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+title: Primary school inspection results in Scotland
+message: >-
+  If you use this dataset, please cite it. The public-sector sources it is built
+  from require their own attribution as well; see LICENSE-data.
+type: dataset
+authors:
+  - given-names: Jakub
+    family-names: Hampl
+    email: kopomir@gmail.com
+abstract: >-
+  Every inspection of a Scottish primary school published by His Majesty's
+  Inspectors of Education and still on their website, read out of the reports
+  themselves: the grades against each quality indicator, the date of the visit,
+  and what can be established about the school -- council-funded or independent,
+  tuition at the time of the inspection where fees are charged, general or
+  special, boarding or not, and the year it was founded. Published alongside the
+  inspectorate's own wording for every level of every scale, every quality
+  indicator each framework defines, and a timeline of the changes to how
+  inspections are carried out and reported, without which grades from different
+  years are not comparable.
+keywords:
+  - Scotland
+  - school inspection
+  - Education Scotland
+  - primary education
+  - school fees
+  - open data
+license: CC-BY-4.0
+license-url: https://creativecommons.org/licenses/by/4.0/
+repository-code: https://github.com/gampleman/school-inspections-dataset
+version: 1.0.0
+date-released: 2026-08-18

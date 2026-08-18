@@ -1,0 +1,22 @@
+# The fetched caches. Every one of these directories is rebuilt by the scripts from
+# the sources, none of it is ours to republish in bulk, and together they are about
+# a gigabyte. What identifies them is committed: data/raw/pdf_manifest.csv lists
+# every report PDF with the address it came from, and data/interim/report_meta.csv
+# and evaluations.csv carry everything that was read out of them, so the sheets can
+# be rebuilt without re-downloading a thing.
+data/raw/pdf/
+data/interim/txt/
+data/interim/fees/
+data/interim/websites/
+data/interim/framework_txt/
+
+# Build logs.
+*.log
+
+# Excel leaves these beside a workbook it has open.
+~$*
+
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
