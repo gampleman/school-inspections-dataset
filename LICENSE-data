@@ -1,6 +1,9 @@
 Licence for the data
 ====================
 
+LICENSE (MIT) covers the code, everything under scripts/. This file covers the
+data.
+
 The compilation -- the sheets in data/out, data/processed and
 data/interim/school_fees.csv, and the reference sheets transcribed from the
 inspection frameworks -- is licensed under the Creative Commons Attribution 4.0
